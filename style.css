@@ -1,0 +1,128 @@
+
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background: #ebe8e8;
+  color: #333;
+}
+
+header {
+  text-align: center;
+ background-color: #afb6bb;
+  background-image: url(goute.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: white;
+  padding: 20px 10px;
+}
+
+.profil {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.cv-btn {
+  background: #fff;
+  color: #007acc;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+nav {
+  background: #004b70;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+}
+
+section {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+
+
+footer {
+  background: #ddd;
+  text-align: center;
+  padding: 15px;
+}
+
+.form{
+  text-align: center;
+ margin: auto;
+ border-radius: 10%;
+}
+ .login-form label {
+  display: block;
+  margin: 12px 0 5px;
+  color: black;
+  font-size:large;
+  justify-content:left;
+}
+
+.login-form input {
+  
+  width: 40%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color:#020202;
+}
+
+.login-form button {
+  
+  margin-top: 20px;
+  width: 30%;
+  padding: 12px;
+  background-color: #0a0a0a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight:normal;
+  cursor: pointer;
+
+}
+.e{
+  text-align: center;
+}
+
+.login-form button:hover {
+  background-color:crimson;
+}
+
+
+ .gestion{
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 4px rgb(0,0,0,0.9 );
+   
+    padding: 15px;
+    transition: transform 0.4s ease;
+    
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    margin-bottom: 40px;
+    margin:20px 0 ;
+
+}
+h2{
+  text-align: center;
+  text-decoration: underline;
+}

@@ -1,0 +1,399 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaptche Lucres — Portfolio</title>
+  <meta name="description" content="Portfolio professionnel de Kaptche Lucres : projets, compétences, expériences et contact." />
+  <meta property="og:title" content="Kaptche Lucres — Portfolio" />
+  <meta property="og:description" content="Projets, compétences, expériences et contact." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --bg-soft:#111217;
+      --fg: #e7e9ee;
+      --muted:#a6adbb;
+      --brand:#4f46e5; /* indigo-600 */
+      --brand-2:#06b6d4; /* cyan-500 */
+      --card: #151823;
+      --border: #222638;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f8fafc; --bg-soft:#ffffff; --fg:#0f172a; --muted:#475569; --card:#ffffff; --border:#e2e8f0; --shadow:0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--fg);}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(10px);
+      background: color-mix(in oklab, var(--bg-soft) 70%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .brand .logo{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; color:#fff; font-weight:900}
+    nav ul{display:flex; gap:16px; list-style:none; padding:0; margin:0}
+    nav a{padding:8px 12px; border-radius:999px; border:1px solid transparent}
+    nav a:hover{border-color:var(--border); background:var(--card)}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--card); box-shadow:var(--shadow);}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; border:none}
+    .hero{padding:72px 0 36px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:28px}
+    .hero h1{font-size:clamp(28px, 4vw, 46px); line-height:1.1; margin:6px 0 14px}
+    .hero .kicker{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--border); color:var(--muted); font-size:14px}
+    .hero p{font-size:18px; color:var(--muted)}
+    .hero-card{border:1px solid var(--border); background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .stack{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .chip{border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:14px; color:var(--muted); background:color-mix(in oklab, var(--card) 80%, transparent)}
+    section{padding:40px 0}
+    .grid{display:grid; gap:18px}
+    .two{grid-template-columns:repeat(2, 1fr)}
+    .three{grid-template-columns:repeat(3, 1fr)}
+    .card{border:1px solid var(--border); background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 10px}
+    .muted{color:var(--muted)}
+    .split{display:flex; align-items:center; justify-content:space-between}
+    .timeline{display:grid; gap:14px}
+    .item{padding:16px; border:1px dashed var(--border); border-radius:14px; background:color-mix(in oklab, var(--card) 90%, transparent)}
+    .item strong{display:block; font-size:16px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .tag{font-size:12px; padding:4px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted)}
+    .projects .card{display:flex; flex-direction:column}
+    .projects .card .actions{margin-top:auto; display:flex; gap:10px}
+    .education li{margin:8px 0}
+    .footer{border-top:1px solid var(--border); padding:26px 0; color:var(--muted)}
+    .avatar{width:100%; aspect-ratio:1/1; border-radius:20px; object-fit:cover; border:1px solid var(--border)}
+    .controls{display:flex; gap:10px; align-items:center}
+    .search{border:1px solid var(--border); background:var(--bg-soft); color:var(--fg); border-radius:12px; padding:10px 12px; width:220px}
+    .filter{border:1px solid var(--border); background:var(--bg-soft); color:var(--fg); border-radius:12px; padding:10px 12px}
+    .to-top{position:fixed; right:18px; bottom:18px; display:none;}
+    .hidden{display:none !important}
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .controls{flex-wrap:wrap}
+      .three{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Kaptche Lucres",
+    "jobTitle":"Développeur logiciel",
+    "sameAs":[]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">K</div> Kaptche Lucres</div>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#experiences">Expériences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <a class="btn" href="#" id="dl-cv" download>📄 Télécharger CV</a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Disponible pour des opportunités</span>
+          <h1>Bonjour, je suis <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; color:transparent">Kaptche Lucres</span> — Développeur logiciel</h1>
+          <p>Passionné par la création d'applications utiles et performantes, avec un intérêt pour l'architecture logicielle, l'expérience utilisateur et l'automatisation.</p>
+          <div class="stack">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">PHP</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Git & GitHub</span>
+            <span class="chip">Génération PDF (FPDF)</span>
+          </div>
+          <div style="margin-top:18px; display:flex; gap:10px">
+            <a class="btn primary" href="#contact">Me contacter</a>
+            <a class="btn" href="#projets">Voir mes projets</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img class="avatar" alt="Photo de profil" src="lucres.jpg">
+          <p class="muted" style="margin-top:12px">Basé(e) au Cameroun. Prêt à collaborer sur des projets web et logiciels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container grid two">
+        <div class="card">
+          <h2>À propos</h2>
+          <p>Développeur orienté résultats, j'aime transformer des besoins métiers en solutions concrètes. Pendant mon stage chez <strong>Genius Concept SARL</strong> (juillet–août 2025), j'ai participé à la conception d'une application de <em>gestion de CV et d'attestations</em>, de l'analyse des besoins à la génération automatique de PDF.</p>
+          <p class="muted">Valeurs : professionnalisme, rigueur, esprit d'équipe, amélioration continue.</p>
+        </div>
+        <div class="card">
+          <h2>Infos clés</h2>
+          <ul>
+            <li>📍 Bafoussam, Cameroun</li>
+            <li>🎯 Intérêt : applications web, outils internes, automatisation</li>
+            <li>🗣️ Français (courant)</li>
+            <li>✅ Disponible freelance et CDI</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="split">
+          <h2>Compétences</h2>
+          <input id="searchSkill" class="search" placeholder="Rechercher une compétence…" />
+        </div>
+        <div class="grid three" id="skills">
+          <div class="card" data-skill="html css accessibilite seo">
+            <h3>Front‑end</h3>
+            <p class="muted">HTML sémantique, CSS moderne (Grid/Flex), accessibilité, bonnes pratiques SEO.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span>
+            </div>
+          </div>
+          <div class="card" data-skill="javascript php api">
+            <h3>Back‑end léger</h3>
+            <p class="muted">JavaScript côté client et PHP pour la logique serveur et les API simples.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+          </div>
+          <div class="card" data-skill="mysql sql modele donnees">
+            <h3>Base de données</h3>
+            <p class="muted">Modélisation relationnelle, requêtes SQL, intégrité des données.</p>
+            <div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span></div>
+          </div>
+          <div class="card" data-skill="git github versioning">
+            <h3>Outils</h3>
+            <p class="muted">Git & GitHub, gestion de versions, revues de code.</p>
+            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span></div>
+          </div>
+          <div class="card" data-skill="pdf fpdf reporting">
+            <h3>Documents & PDF</h3>
+            <p class="muted">Génération de documents PDF (FPDF), templates et automatisation.</p>
+            <div class="tags"><span class="tag">FPDF</span><span class="tag">Reporting</span></div>
+          </div>
+          <div class="card" data-skill="ux ui design system">
+            <h3>UX / UI</h3>
+            <p class="muted">Maquettes simples, cohérence visuelle, design system minimal.</p>
+            <div class="tags"><span class="tag">UX</span><span class="tag">UI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiences">
+      <div class="container">
+        <h2>Expériences</h2>
+        <div class="timeline">
+          <div class="item">
+            <strong>Stagiaire Développeur — Genius Concept SARL</strong>
+            <span class="muted">Juillet 2025 — Août 2025 • Douala</span>
+            <ul>
+              <li>Analyse des besoins pour une application de <em>gestion de CV et d'attestations</em>.</li>
+              <li>Conception de schéma de base de données et développements PHP/MySQL.</li>
+              <li>Génération automatisée de PDF via FPDF.</li>
+            </ul>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">FPDF</span></div>
+          </div>
+          <div class="item">
+            <strong>Projets académiques & personnels</strong>
+            <span class="muted">2023 — 2025</span>
+            <ul>
+              <li>Sites vitrines et mini-applications web.</li>
+              <li>Scripts d'automatisation et outils internes.</li>
+            </ul>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Git</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets" class="projects">
+      <div class="container">
+        <div class="split">
+          <h2>Projets</h2>
+          <div class="controls">
+            <input id="searchProject" class="search" placeholder="Rechercher un projet…" />
+            <select id="filterTag" class="filter" aria-label="Filtrer par tag">
+              <option value="">Tous les tags</option>
+              <option>PHP</option>
+              <option>MySQL</option>
+              <option>JavaScript</option>
+              <option>PDF</option>
+              <option>Front‑end</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid three" id="projectList">
+          <article class="card" data-tags="php mysql pdf">
+            <h3>Gestion de CV & Attestations</h3>
+            <p class="muted">Application web permettant de gérer des profils et générer des attestations PDF.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">PDF</span></div>
+            <div class="actions">
+              <a class="btn" href="#">🔗 Démo</a>
+              <a class="btn" href="#">📦 Code</a>
+            </div>
+          </article>
+          <article class="card" data-tags="javascript front-end">
+            <h3>Site vitrine moderne</h3>
+            <p class="muted">Template responsive pour petites entreprises avec formulaire de contact.</p>
+            <div class="tags"><span class="tag">Front‑end</span><span class="tag">JavaScript</span></div>
+            <div class="actions">
+              <a class="btn" href="#">🔗 Démo</a>
+              <a class="btn" href="#">📦 Code</a>
+            </div>
+          </article>
+          <article class="card" data-tags="javascript php">
+            <h3>Outil d'automatisation</h3>
+            <p class="muted">Scripts pour accélérer la saisie et la génération de rapports.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+            <div class="actions">
+              <a class="btn" href="#">🔗 Démo</a>
+              <a class="btn" href="#">📦 Code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formation">
+      <div class="container grid two">
+        <div class="card">
+          <h2>Formations</h2>
+          <ul class="education">
+            <li><strong>Licence en Génie Logiciel</strong> — (Établissement, Année)</li>
+            <li>MOOCs & certifications : développement web, bases de données, sécurité.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Distinctions</h2>
+          <ul>
+            <li>Participation à des hackathons / challenges techniques.</li>
+            <li>Contributions open‑source (si applicable).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container grid two">
+        <div class="card">
+          <h2>Contact</h2>
+          <p>Intéressé par une collaboration ou une opportunité ? Écrivez‑moi :</p>
+          <p>📧 <a id="emailLink" href="mailto:">Envoyer un email</a><br/>
+             💼 <a id="linkedinLink" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+             &nbsp;|&nbsp; 💻 <a id="githubLink" href="#" target="_blank" rel="noreferrer">GitHub</a></p>
+          <p class="muted">Astuce : personnalisez vos messages avec le contexte du projet pour une réponse rapide.</p>
+        </div>
+        <form class="card" onsubmit="event.preventDefault(); alert('Merci ! Votre message a été simulé. Configurez l\'action réelle plus tard.');">
+          <h2>Me laisser un message</h2>
+          <label>Nom<br/><input required style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); color:var(--fg)"/></label><br/><br/>
+          <label>Email<br/><input type="email" required style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); color:var(--fg)"/></label><br/><br/>
+          <label>Message<br/><textarea required rows="4" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); color:var(--fg)"></textarea></label><br/><br/>
+          <button class="btn primary" type="submit">Envoyer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button class="btn to-top" id="toTop" aria-label="Retour en haut">⬆️</button>
+
+  <footer class="footer">
+    <div class="container split">
+      <span>© <span id="year"></span> Kaptche Lucres. Tous droits réservés.</span>
+      <span class="muted">Conçu avec ❤️ et un soupçon de CSS.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Thème clair/sombre (préférence conservée)
+    const themeBtn = document.getElementById('themeBtn');
+    const storageKey = 'kl-theme';
+    const applyTheme = (mode) => {
+      document.documentElement.style.colorScheme = mode;
+      themeBtn.setAttribute('aria-pressed', mode === 'dark');
+      localStorage.setItem(storageKey, mode);
+    };
+    const saved = localStorage.getItem(storageKey);
+    if(saved){ applyTheme(saved); }
+    themeBtn.addEventListener('click', () => {
+      const next = (localStorage.getItem(storageKey) === 'dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Bouton retour en haut
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      if(window.scrollY > 500){ toTop.style.display = 'inline-flex'; } else { toTop.style.display = 'none'; }
+    };
+    window.addEventListener('scroll', onScroll);
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Recherche compétences
+    const searchSkill = document.getElementById('searchSkill');
+    const skillCards = [...document.querySelectorAll('#skills .card')];
+    searchSkill.addEventListener('input', () => {
+      const q = searchSkill.value.toLowerCase();
+      skillCards.forEach(c => {
+        c.classList.toggle('hidden', !c.dataset.skill.includes(q));
+      });
+    });
+
+    // Filtre & recherche projets
+    const searchProject = document.getElementById('searchProject');
+    const filterTag = document.getElementById('filterTag');
+    const projects = [...document.querySelectorAll('#projectList .card')];
+    const applyProjectFilters = () => {
+      const query = searchProject.value.toLowerCase();
+      const tag = filterTag.value.toLowerCase();
+      projects.forEach(p => {
+        const matchText = p.textContent.toLowerCase().includes(query);
+        const matchTag = !tag || p.dataset.tags.includes(tag);
+        p.classList.toggle('hidden', !(matchText && matchTag));
+      });
+    };
+    searchProject.addEventListener('input', applyProjectFilters);
+    filterTag.addEventListener('change', applyProjectFilters);
+
+    // Liens personnalisables — éditez ici vos infos
+    const email = "KaptcheLucres@gmail.com"; // ← Remplacez par votre email
+    const linkedin = "https://www.linkedin.com/in/votre-profil"; // ← Votre LinkedIn
+    const github = "https://github.com/votre-profil"; // ← Votre GitHub
+    const cvUrl = "#"; // ← Lien vers votre CV PDF
+
+    // Appliquer les valeurs
+    document.getElementById('emailLink').href = `mailto:${email}`;
+    document.getElementById('linkedinLink').href = linkedin;
+    document.getElementById('githubLink').href = github;
+    const dl = document.getElementById('dl-cv');
+    dl.href = cvUrl; if(cvUrl === '#'){ dl.removeAttribute('download'); }
+  </script>
+</body>
+</html>
